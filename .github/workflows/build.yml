@@ -1,0 +1,41 @@
+name: Build MyTextRPG
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile (Linux)
+        run: gcc MyTextRPG.c -o MyTextRPG-linux
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MyTextRPG-linux
+          path: MyTextRPG-linux
+
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile (macOS)
+        run: clang MyTextRPG.c -o MyTextRPG-macos
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MyTextRPG-macos
+          path: MyTextRPG-macos
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile (Windows)
+        run: gcc MyTextRPG.c -o MyTextRPG-windows.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MyTextRPG-windows
+          path: MyTextRPG-windows.exe
