@@ -19,3 +19,10 @@ MyTextRPG.exe
 ```
 
 Pre-built binaries for Windows, macOS, and Linux are available under the **Releases** tab.
+### Running Pre-built Binary on macOS
+If macOS blocks the file or opens it in TextEdit, run these commands once in Terminal (replace `~/Downloads` if you saved the file elsewhere):
+
+```bash
+chmod +x ~/Downloads/MyTextRPG-macos
+xattr -d com.apple.quarantine ~/Downloads/MyTextRPG-macos
+~/Downloads/MyTextRPG-macos
